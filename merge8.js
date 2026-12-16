@@ -5,7 +5,7 @@ const one=async p=>{const r=await fetch(p,{cache:'no-store'});const ct=(r.header
  if(/html|css|xml/.test(ct)){for(const m of txt.matchAll(/(?:href|src|content)=["']([^"'#]+)["']|url\(["']?([^"')]+)["']?\)|<loc>([^<]+)<\/loc>/g)){let u=(m[1]||m[2]||m[3]||'').trim();if(!u)continue;if(/^https?:\/\/(www\.)?engelbart\.digital/.test(u))u=u.replace(/^https?:\/\/(www\.)?engelbart\.digital/,'')||'/';else if(/^(data:|mailto:|https?:|\/\/|javascript:|tel:)/.test(u)||/\s/.test(u)||u.length>200)continue;try{u=new URL(u,location.origin+fin).pathname}catch(e){continue}if(!/^\/[\w\-./%]*$/.test(u))continue;if(u.startsWith('/cdn-cgi/'))continue;out.push(u)}}return out};
 while(q.length){const batch=[];while(q.length&&batch.length<16){const p=q.shift();if(seen.has(p))continue;seen.add(p);batch.push(p)}const res=await Promise.all(batch.map(one));for(const l of res)for(const u of l)if(!seen.has(u))q.push(u)}
 const dec=b=>new TextDecoder().decode(b),enc=s=>new TextEncoder().encode(s).buffer,rep=[];
-(0,eval)(await (await fetch('https://raw.githubusercontent.com/Engelbartjp/engelbart-charts/cab6afe/map-patch.js',{cache:'no-store'})).text());
+(0,eval)(await (await fetch('https://raw.githubusercontent.com/Engelbartjp/engelbart-charts/build-tmp/map-patch.js',{cache:'no-store'})).text());
 {const [o,log]=window.__patch(dec(files.get('events/index.html')));files.set('events/index.html',enc(o));rep.push(log.join(','))}
 window.__files=files;
 const T=new Uint32Array(256);for(let k=0;k<256;k++){let c=k;for(let j=0;j<8;j++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[k]=c>>>0}
