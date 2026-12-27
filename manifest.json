@@ -4,18 +4,24 @@
   "publish": "2026-12-08T07:00:00+01:00",
   "week": "2026年12月 第2週",
   "title": "ドイツのプロサッカーで、日本人選手30人がプレーしています",
-  "inline": true
+  "inline": true,
+  "week_en": "December 2026, week 2",
+  "title_en": "30 Japanese players are active in German professional football"
  },
  {
   "id": "2026-w51",
   "publish": "2026-12-15T07:00:00+01:00",
   "week": "2026年12月 第3週",
-  "title": "ボールを奪う力でリーグ1位：佐野海舟のインターセプト"
+  "title": "ボールを奪う力でリーグ1位：佐野海舟のインターセプト",
+  "week_en": "December 2026, week 3",
+  "title_en": "No. 1 in the league at winning the ball: Kaishu Sano's interceptions"
  },
  {
   "id": "2026-w52",
   "publish": "2026-12-22T07:00:00+01:00",
   "week": "2026年12月 第4週",
-  "title": "ドイツの冬の市が日本に根づく：札幌は25回目"
+  "title": "ドイツの冬の市が日本に根づく：札幌は25回目",
+  "week_en": "December 2026, week 4",
+  "title_en": "German Christmas markets take root in Japan: Sapporo's 25th edition"
  }
 ]
