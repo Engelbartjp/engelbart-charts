@@ -5,7 +5,7 @@ const one=async p=>{const r=await fetch(p,{cache:'no-store'});const ct=(r.header
  if(/html|css|xml/.test(ct)){for(const m of txt.matchAll(/(?:href|src|content)=["']([^"'#]+)["']|url\(["']?([^"')]+)["']?\)|<loc>([^<]+)<\/loc>/g)){let u=(m[1]||m[2]||m[3]||'').trim();if(!u)continue;if(/^https?:\/\/(www\.)?engelbart\.digital/.test(u))u=u.replace(/^https?:\/\/(www\.)?engelbart\.digital/,'')||'/';else if(/^(data:|mailto:|https?:|\/\/|javascript:|tel:)/.test(u)||/\s/.test(u)||u.length>200)continue;try{u=new URL(u,location.origin+fin).pathname}catch(e){continue}if(!/^\/[\w\-./%]*$/.test(u))continue;if(u.startsWith('/cdn-cgi/'))continue;out.push(u)}}return out};
 while(q.length){const batch=[];while(q.length&&batch.length<16){const p=q.shift();if(seen.has(p))continue;seen.add(p);batch.push(p)}const res=await Promise.all(batch.map(one));for(const l of res)for(const u of l)if(!seen.has(u))q.push(u)}
 const dec=b=>new TextDecoder().decode(b),enc=s=>new TextEncoder().encode(s).buffer,rep=[];
-{const G=await (await fetch('__GAST__',{cache:'no-store'})).json();const S='column-galapagos.html';const N='column-gaststaettengesetz.html';
+{const G=await (await fetch('https://raw.githubusercontent.com/Engelbartjp/engelbart-charts/d2eaa00ab7fbe5d7c3948a3f172d7a5fc0cb3bcf/gast.json',{cache:'no-store'})).json();const S='column-galapagos.html';const N='column-gaststaettengesetz.html';
 for(const [L,pre] of [['ja',''],['en','en/']]){const c=G[L];let t=dec(files.get(pre+S));const oldH=t.match(/<h1>([^<]*)<\/h1>/)[1];const oldD=t.match(/<meta name="description" content="([^"]*)"/)[1];
  t=t.split(oldH).join(c.title).split(oldD).join(c.desc).split(S).join(N);
  t=t.replace(/<span class="kick">[^<]*<\/span>/,'<span class="kick">'+c.kick+'</span>');
